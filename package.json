@@ -1,0 +1,49 @@
+{
+  "name": "dsh-plugin-mandapi",
+  "version": "0.4.0",
+  "description": "MandAPI for DeepSeek Harness. Compare model prices and track account balance and usage inside the DSH Web UI.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
+    }
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "homepage": "https://mandapi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mandapi-ai/dsh-plugin-mandapi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mandapi-ai/dsh-plugin-mandapi/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "mandapi",
+    "ai-gateway",
+    "cost-tracking"
+  ]
+}
