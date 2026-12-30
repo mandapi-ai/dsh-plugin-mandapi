@@ -25,6 +25,18 @@ __export(client_exports, {
 });
 module.exports = __toCommonJS(client_exports);
 
+// src/locale.ts
+var supported = ["pt-BR", "es", "en", "zh-CN"];
+function resolveLocale(selection, preferences, system) {
+  if (supported.includes(selection)) return selection;
+  for (const code of [...preferences, system]) {
+    const language = code?.split(/[-_]/)[0]?.toLowerCase();
+    const match = supported.find((item) => item.split("-")[0] === language);
+    if (match) return match;
+  }
+  return "en";
+}
+
 // src/management-ui.tsx
 var import_react = require("react");
 var import_jsx_runtime = require("react/jsx-runtime");
@@ -293,10 +305,16 @@ function Balance({
   select = void 0
 }) {
   const [selection, language] = usePref("lang"), [masked, mask] = usePref("masked"), [threshold, limit] = usePref("limit", "0");
-  const locale = selection || document.documentElement.lang || navigator.language;
+  const [, refreshLanguage] = (0, import_react2.useState)(0);
+  (0, import_react2.useEffect)(() => {
+    const change = () => refreshLanguage((n) => n + 1);
+    window.addEventListener("languagechange", change);
+    return () => window.removeEventListener("languagechange", change);
+  }, []);
+  const locale = resolveLocale(selection, [...navigator.languages || [], navigator.language], Intl.DateTimeFormat().resolvedOptions().locale);
   const [tab, view] = (0, import_react2.useState)(0);
   const w = words(locale);
-  const t = (translations[locale.slice(0, 2)] || translations.en).split("|");
+  const t = (translations[locale.slice(0, 2)] || translations.pt).split("|");
   const labels = {
     pt: [
       "modelos",
@@ -702,11 +720,11 @@ function Balance({
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
           "select",
           {
-            value: selection,
+            value: supported.includes(selection) ? selection : "",
             onChange: (e) => language(e.target.value),
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "", children: t[19] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "pt-BR", children: "Portugu\xEAs" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "pt-BR", children: "Portugu\xEAs (Brasil)" }),
               /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "es", children: "Espa\xF1ol" }),
               /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "en", children: "English" }),
               /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "zh-CN", children: "\u7B80\u4F53\u4E2D\u6587" })

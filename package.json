@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-mandapi",
   "version": "0.4.0",
-  "description": "MandAPI for DeepSeek Harness. Compare model prices and track account balance and usage inside the DSH Web UI.",
+  "description": "MandAPI para DeepSeek Harness. Compare preços de modelos, acompanhe seu saldo e consulte os gastos por sessão no DSH.",
   "type": "module",
   "main": "./index.js",
   "exports": {

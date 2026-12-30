@@ -1,64 +1,70 @@
-﻿# MandAPI for DeepSeek Harness
+# MandAPI para DeepSeek Harness
 
-**Compare model prices, choose a model and track what you spend without leaving DSH.**
+**Veja seu saldo sem sair do DSH, compare preços e acompanhe os gastos de cada sessão.**
 
-[MandAPI](https://mandapi.com) · [Português](#português) · [Español](#español) · [简体中文](#简体中文)
+[MandAPI](https://mandapi.com) · [English](#english) · [Español](#español) · [简体中文](#简体中文)
 
-Version **0.4.0** · Web UI preview · Requires a MandAPI account. The plugin is free to install. Model requests use your account balance.
+**v0.4.0** · Versão de prévia para a interface web do DSH · **Idioma automático**
 
-## Install
+A instalação é gratuita. Você precisa de uma conta MandAPI. As chamadas aos modelos consomem o saldo da conta.
 
-With DeepSeek Harness installed, run this in a terminal and restart the Web profile.
+## Instalação
+
+Com o DeepSeek Harness instalado, execute o comando abaixo no terminal e reinicie o perfil Web.
 
 ```sh
 dsh plugin --profile web add https://github.com/mandapi-ai/dsh-plugin-mandapi.git
 ```
 
-Prefer a local package? Download [dsh-plugin-mandapi-0.4.0.tgz](./dsh-plugin-mandapi-0.4.0.tgz) using **Download raw file**. From the download folder, run the following command.
+Para instalar pelo arquivo, baixe [dsh-plugin-mandapi-0.4.0.tgz](./dsh-plugin-mandapi-0.4.0.tgz) pelo botão **Download raw file**. Abra o terminal na pasta do arquivo e execute o comando abaixo.
 
 ```sh
 dsh plugin --profile web add ./dsh-plugin-mandapi-0.4.0.tgz
 ```
 
-Tested on Windows with DSH 0.4.0-rc.2 and Node 24.22.3. This repository includes the prebuilt plugin. No separate build step is required.
+Testado no Windows com DSH 0.4.0-rc.2 e Node 24.22.3. O pacote já está compilado.
 
-1. Open **MandAPI** in the sidebar or the session header. Choose **Sign in**.
-2. Approve the connection at **app.mandapi.com**. The consent page may identify the mobile client because the plugin uses the same authorization flow.
-3. Return to DSH. Choose **MandAPI** in the model picker. The model list follows the permissions of your bound key.
+## Primeiros passos
 
-## What you can do
+1. Abra **MandAPI** na barra lateral ou no topo da sessão e clique em **Entrar**.
+2. Confira a conta em **app.mandapi.com** e clique em **Autorizar aplicativo**. A tela pode identificar o aplicativo móvel porque o plugin usa o mesmo fluxo de autorização.
+3. Volte ao DSH. No seletor de modelos, escolha **MandAPI** e um modelo disponível para sua chave.
 
-| Tab | Features |
+Na primeira abertura, o plugin segue as preferências de idioma do navegador e, em seguida, do sistema. Em **Resumo → Idioma**, escolha **Automático** para voltar a esse comportamento ou selecione português do Brasil, inglês, espanhol ou chinês simplificado. A escolha fica salva neste navegador. Se nenhum idioma for compatível, a interface usa inglês.
+
+## Recursos
+
+| Aba | O que você pode fazer |
 | --- | --- |
-| Overview | Check the four-decimal balance, current-key spending today and matched session charges. Hide amounts when sharing your screen. |
-| Charges | See the last ten billed requests, including the time, model and charge for each. One message can generate multiple charges. |
-| Models | Search, star favorites and set the default model. Compare list prices in Brazilian reais per million input and output tokens. |
-| Keys | Select an existing key. Changes to the server-side binding may affect other clients, including mobile. Finish active tasks before switching. |
+| Resumo | Ver o saldo com quatro casas decimais, os gastos de hoje e o consumo da sessão. Ocultar os valores ao compartilhar a tela. |
+| Consumo | Conferir até dez cobranças recentes com horário, modelo e valor. Uma mensagem pode gerar várias cobranças. |
+| Modelos | Buscar modelos, marcar favoritos e escolher o padrão. Comparar os preços de entrada e saída em reais por milhão de tokens. |
+| Chaves | Selecionar uma chave existente. A troca pode afetar outros clientes da conta, inclusive o aplicativo móvel. Conclua as tarefas em andamento antes de confirmar. |
 
-## How to read the numbers
+## Como interpretar os valores
 
-The balance is account-wide. Usage comes from the active key’s recent billing records. Today starts at local midnight. A busy key can exceed the history window. Session totals include only matched request IDs captured since installing v0.4. A dash means no matching charge is available. Other devices sharing your key may generate charge notices.
+O saldo é da conta inteira. O gasto de hoje considera as cobranças recentes da chave ativa desde a meia-noite local. O histórico pode cobrir apenas parte do dia em contas com muito uso. A sessão soma apenas as requisições identificadas pelo plugin desde a versão 0.4. Um traço indica que nenhuma cobrança pôde ser associada à sessão. Se outro dispositivo usar a mesma chave, suas cobranças também poderão gerar avisos.
 
-The plugin checks for changes after DSH activity and polls every 5 seconds while running, 30 seconds while idle and 120 seconds in the background. Settlement may take longer. For your full billing history, open [MandAPI usage](https://app.mandapi.com/console/usage).
+O plugin consulta o saldo após a atividade no DSH e a cada 5 segundos durante uma tarefa, 30 segundos em repouso ou 120 segundos em segundo plano. A cobrança pode demorar para aparecer. Consulte o [histórico completo na MandAPI](https://app.mandapi.com/console/usage).
 
-## Account and privacy
+## Conta e privacidade
 
-The DSH host stores the model key in its credential service under `MANDAPI_DSH_CONNECT_API_KEY`. Windows protects the refresh session with current-user DPAPI. Other platforms keep the refresh session in memory. The host keeps hashed request and session identifiers locally for matching bills. Favorites are stored in this browser. Sign out of MandAPI before removing the plugin.
+O DSH armazena a chave no serviço de credenciais local como `MANDAPI_DSH_CONNECT_API_KEY`. No Windows, a sessão de renovação usa a proteção DPAPI do usuário atual. Nos demais sistemas, fica apenas na memória. O plugin salva localmente hashes de identificadores de requisições e sessões para associar cobranças. Os favoritos ficam no navegador. Saia da conta pelo plugin antes de desinstalá-lo.
 
-If authorization fails, cancel the pending connection and start again. Approve only the newest page. If charges are missing, check the active key and the account usage page. Please remove tokens, key names, account identifiers and balances from bug reports.
+Se a autorização falhar, cancele a conexão pendente, inicie outra e confirme apenas na página mais recente. Antes de relatar um problema, remova chaves, tokens, identificadores da conta e valores pessoais.
 
-## Português
+## English
 
-**Veja seu saldo, compare preços e acompanhe os gastos no DeepSeek Harness.** Use o comando acima e reinicie o perfil Web. Abra **MandAPI → Entrar**, autorize a conexão e escolha o modelo no DSH. Em **Modelos**, a estrela salva seus favoritos. Os preços de entrada e saída aparecem em reais por milhão de tokens. O saldo é da conta. Os gastos de hoje correspondem à chave atual.
+Install with the command above, restart the Web profile and open **MandAPI → Entrar**. Approve the connection, then choose a model in DSH. Auto uses your browser or system language. Choose a different language under **Overview → Language**. The balance is account-wide. Daily spending covers the active key’s recent records.
 
 ## Español
 
-**Consulta tu saldo y compara precios en DeepSeek Harness.** Ejecuta el comando de instalación y reinicia el perfil Web. Abre **MandAPI → Iniciar sesión**, autoriza la conexión y elige un modelo en DSH. El saldo corresponde a la cuenta y el gasto de hoy a la clave activa.
+Ejecuta el comando de instalación y reinicia el perfil Web. Abre **MandAPI → Entrar**, autoriza la conexión y elige un modelo en DSH. El modo automático sigue el idioma del navegador o del sistema. Puedes cambiarlo en **Resumen → Idioma**.
 
 ## 简体中文
 
-执行安装命令并重启 DSH Web，在侧边栏或会话顶部打开 **MandAPI → 登录**，完成官网授权后即可在原生菜单选择模型。账户余额按官网计费配置显示，今日消费按当前密钥最近的账单统计，会话消费只包含成功匹配的请求。
+执行上方安装命令并重启 DSH Web，打开 **MandAPI → Entrar**，在官网授权后选择模型。首次启动时自动匹配浏览器或系统语言，可在 **概览 → 语言** 手动切换或恢复自动模式。
 
 ---
 
-MandAPI is an independent integration for DeepSeek Harness.
+MandAPI é uma integração independente para o DeepSeek Harness.
